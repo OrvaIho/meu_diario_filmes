@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Diário Fofinho de TERROR 🌿</title>
+    <style>
+        :root { --verde-pastel: #e8f5e9; --verde-escuro: #4f6d58; --detalhe-verde: #c8e6c9; }
+        
+        body { background-color: var(--verde-pastel); font-family: 'Segoe UI', sans-serif; color: var(--verde-escuro); display: flex; flex-direction: column; align-items: center; padding: 40px; }
+
+        /* Estilo do Formulário */
+        .form-container { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); width: 100%; max-width: 500px; margin-bottom: 50px; }
+        input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid var(--detalhe-verde); border-radius: 10px; box-sizing: border-box; }
+        button { background: var(--detalhe-verde); color: var(--verde-escuro); border: none; padding: 15px; border-radius: 10px; width: 100%; cursor: pointer; font-weight: bold; }
+
+        /* Grid de Cards */
+        .grid-filmes { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; width: 100%; }
+
+        /* O Card */
+        .card-container { position: relative; width: 280px; height: 400px; cursor: pointer; perspective: 1000px; }
+
+        .poster-fundo { position: absolute; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; z-index: 1; background: #000; }
+        .poster-fundo img { width: 100%; height: 100%; object-fit: cover; }
+
+        .capa-verde { 
+            position: absolute; width: 100%; height: 100%; background: white; border-radius: 20px; 
+            z-index: 2; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; 
+            justify-content: center; text-align: center; border-bottom: 5px solid var(--detalhe-verde);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Efeito de Rachadura no Hover (Usando filtro CSS) */
+        .card-container:hover .capa-verde { filter: contrast(1.2) brightness(0.9); border: 2px dashed #444; }
+
+        /* Animação de Quebra */
+        .card-container.quebrado .capa-verde {
+            transform: translateY(-100px) rotateX(90deg) scale(0.5);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .nota { color: #81c784; font-size: 1.5em; }
+    </style>
+</head>
+<body>
+
+    <h1>Diário fofinho de TERROR 🌿</h1>
+
+    <div class="form-container">
+        <form action="/adicionar" method="POST">
+            <input type="text" name="titulo" placeholder="Título do Filme" required>
+            <input type="text" name="diretor" placeholder="Diretor">
+            <input type="number" name="ano" placeholder="Ano (ex: 1978)">
+            <input type="text" name="poster_url" placeholder="Link do Pôster (URL)">
+            <select name="nota">
+                <option value="5">⭐⭐⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="1">⭐</option>
+            </select>
+            <textarea name="review" placeholder="Sua review..."></textarea>
+            <button type="submit">Registrar Filme</button>
+        </form>
+    </div>
+
+    <div class="grid-filmes">
+        {% for filme in filmes %}
+        <div class="card-container" onclick="this.classList.toggle('quebrado')">
+            <div class="poster-fundo">
+                <img src="{{ filme.poster_url }}" alt="poster">
+            </div>
+            <div class="capa-verde">
+                <span style="font-size: 0.8em; background: #eee; padding: 4px; border-radius: 5px;">{{ filme.ano }}</span>
+                <h3>{{ filme.titulo }}</h3>
+                <p>Dir: {{ filme.diretor }}</p>
+                <p class="nota">{{ "★" * filme.nota }}</p>
+                <p style="font-size: 0.8em; font-style: italic;">"{{ filme.review }}"</p>
+                <small>(Clique para quebrar)</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
